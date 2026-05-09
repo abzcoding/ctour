@@ -1,0 +1,179 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: Configure (Debug)",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--preset=debug"],
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Configure CMake with debug preset"
+        },
+        {
+            "label": "CMake: Configure (Release)",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--preset=release"],
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Configure CMake with release preset"
+        },
+        {
+            "label": "CMake: Configure (Debug with Sanitizers)",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--preset=debug-sanitizers"],
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Configure CMake with debug preset and sanitizers enabled"
+        },
+        {
+            "label": "CMake: Configure (Clang Debug)",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--preset=clang-debug"],
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Configure CMake with Clang compiler in debug mode"
+        },
+        {
+            "label": "CMake: Build (Debug)",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "--preset=debug"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc",
+            "detail": "Build project in debug mode",
+            "dependsOn": "CMake: Configure (Debug)"
+        },
+        {
+            "label": "CMake: Build (Release)",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "--preset=release"],
+            "group": "build",
+            "problemMatcher": "$gcc",
+            "detail": "Build project in release mode",
+            "dependsOn": "CMake: Configure (Release)"
+        },
+        {
+            "label": "CMake: Build (Debug with Sanitizers)",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "--preset=debug-sanitizers"],
+            "group": "build",
+            "problemMatcher": "$gcc",
+            "detail": "Build project with sanitizers",
+            "dependsOn": "CMake: Configure (Debug with Sanitizers)"
+        },
+        {
+            "label": "CMake: Build (Clang Debug)",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "--preset=clang-debug"],
+            "group": "build",
+            "problemMatcher": "$gcc",
+            "detail": "Build project with Clang in debug mode",
+            "dependsOn": "CMake: Configure (Clang Debug)"
+        },
+        {
+            "label": "CMake: Rebuild (Debug)",
+            "type": "shell",
+            "command": "cmake",
+            "args": ["--build", "--preset=debug", "--clean-first"],
+            "group": "build",
+            "problemMatcher": "$gcc",
+            "detail": "Clean and rebuild project in debug mode"
+        },
+        {
+            "label": "Build and Run",
+            "type": "shell",
+            "command": "${workspaceFolder}/build/debug/bin/ctour",
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Build and run the main executable",
+            "dependsOn": "CMake: Build (Debug)"
+        },
+        {
+            "label": "Build and Run Tests",
+            "type": "shell",
+            "command": "${workspaceFolder}/build/debug/bin/ctour_tests",
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Build and run all tests",
+            "dependsOn": "CMake: Build (Debug)"
+        },
+        {
+            "label": "Run: ctour",
+            "type": "shell",
+            "command": "${workspaceFolder}/build/debug/bin/ctour",
+            "group": "test",
+            "problemMatcher": [],
+            "detail": "Run the main executable (without building)"
+        },
+        {
+            "label": "Run: Tests",
+            "type": "shell",
+            "command": "${workspaceFolder}/build/debug/bin/ctour_tests",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": [],
+            "detail": "Run all tests (without building)"
+        },
+        {
+            "label": "CTest: Run Tests",
+            "type": "shell",
+            "command": "ctest",
+            "args": ["--preset=debug", "--output-on-failure"],
+            "group": "test",
+            "problemMatcher": [],
+            "detail": "Run tests using CTest"
+        },
+        {
+            "label": "Clean: Debug Build",
+            "type": "shell",
+            "command": "rm",
+            "args": ["-rf", "${workspaceFolder}/build/debug"],
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Remove debug build directory"
+        },
+        {
+            "label": "Clean: All Builds",
+            "type": "shell",
+            "command": "rm",
+            "args": ["-rf", "${workspaceFolder}/build"],
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Remove all build directories"
+        },
+        {
+            "label": "Format: Current File",
+            "type": "shell",
+            "command": "clang-format",
+            "args": ["-i", "${file}"],
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Format the current file"
+        },
+        {
+            "label": "Clang-Tidy: Check Current File",
+            "type": "shell",
+            "command": "clang-tidy",
+            "args": [
+                "-p", "${workspaceFolder}/build/debug",
+                "${file}"
+            ],
+            "group": "build",
+            "problemMatcher": "$gcc",
+            "detail": "Run clang-tidy on the current file"
+        }
+    ]
+}
+

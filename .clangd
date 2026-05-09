@@ -1,0 +1,47 @@
+# .clangd configuration for C++23 project
+# https://clangd.llvm.org/config
+
+CompileFlags:
+  Add:
+    - "-std=c++23"
+    - "-Wall"
+    - "-Wextra"
+    - "-Wpedantic"
+  Remove:
+    # Remove flags that clangd doesn't understand
+    - "-fno-canonical-system-headers"
+
+Diagnostics:
+  ClangTidy:
+    Add:
+      - bugprone-*
+      - cert-*
+      - cppcoreguidelines-*
+      - misc-*
+      - modernize-*
+      - performance-*
+      - portability-*
+      - readability-*
+    Remove:
+      - modernize-use-trailing-return-type
+      - readability-identifier-length
+      - cppcoreguidelines-avoid-magic-numbers
+      - readability-magic-numbers
+      - misc-non-private-member-variables-in-classes
+  UnusedIncludes: Strict
+
+InlayHints:
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes
+  Designators: Yes
+
+Hover:
+  ShowAKA: Yes
+
+Completion:
+  AllScopes: Yes
+
+Index:
+  Background: Build
+
