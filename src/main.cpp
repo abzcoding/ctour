@@ -81,7 +81,6 @@ auto main() -> int {
     std::cout << "wait for green\n";
     ++signal;
   }
-
   std::cout << "green light\n";
   return 0;
 }
