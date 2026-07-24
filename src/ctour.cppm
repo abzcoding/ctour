@@ -1,11 +1,13 @@
-#pragma once
+module;
 
 #include <string>
 #include <string_view>
 
-namespace ctour {
+export module ctour;
 
-constexpr std::string_view VERSION = "0.1.0";
+export namespace ctour {
+
+inline constexpr std::string_view VERSION = "0.1.0";
 
 struct Exponent {
   int value;

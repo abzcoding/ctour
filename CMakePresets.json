@@ -2,7 +2,7 @@
     "version": 6,
     "cmakeMinimumRequired": {
         "major": 3,
-        "minor": 25,
+        "minor": 28,
         "patch": 0
     },
     "configurePresets": [
@@ -57,7 +57,7 @@
         {
             "name": "clang-debug",
             "displayName": "Clang Debug",
-            "description": "Debug build using Clang compiler",
+            "description": "Debug build using clang++ from PATH",
             "inherits": "debug",
             "cacheVariables": {
                 "CMAKE_C_COMPILER": "clang",
@@ -67,7 +67,7 @@
         {
             "name": "clang-release",
             "displayName": "Clang Release",
-            "description": "Release build using Clang compiler",
+            "description": "Release build using clang++ from PATH",
             "inherits": "release",
             "cacheVariables": {
                 "CMAKE_C_COMPILER": "clang",
@@ -118,4 +118,3 @@
         }
     ]
 }
-

@@ -1,21 +1,12 @@
 #include <cstddef>
 #include <cstdint>
-#include <ctour/ctour.hpp>
 #include <format>
 #include <iostream>
-#include <string_view>
+#include <new>
 #include <utility>
 #include <vector>
 
-namespace ctour {
-
-[[nodiscard]] auto greet(std::string_view name) -> std::string {
-  return std::format("Hello, {}!", name);
-}
-
-auto square(double x) -> double { return x * x; }
-
-} // namespace ctour
+import ctour;
 
 namespace {
 
@@ -58,8 +49,13 @@ auto main() -> int {
   std::cout << "dmv is " << DMV << " and sqv is " << MAX8 << '\n';
 
   Vector v;
-  vectorInit(v, 10);
-  v.elem = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+  try {
+    vectorInit(v, 10);
+    v.elem = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+  } catch (const std::bad_alloc &error) {
+    std::cerr << "ctour could not allocate vector storage: " << error.what() << '\n';
+    return 1;
+  }
   printVector(v);
 
   auto signal = TrafficLight::Red;

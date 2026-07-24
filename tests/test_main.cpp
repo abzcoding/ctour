@@ -1,6 +1,8 @@
 // CTour Test Suite using Google Test
 // Compatible with neotest-gtest for Neovim integration
 
+import ctour;
+
 #include <gtest/gtest.h>
 
 #include <string>
@@ -66,6 +68,13 @@ TEST(BooleanLogic, BasicAssertions) {
 TEST(BooleanLogic, Negation) {
     EXPECT_TRUE(!false);
     EXPECT_FALSE(!true);
+}
+
+TEST(CTourModule, ExportsPublicApi) {
+    EXPECT_EQ(ctour::VERSION, "0.1.0");
+    EXPECT_EQ(ctour::greet("CTour"), "Hello, CTour!");
+    EXPECT_DOUBLE_EQ(ctour::square(2.4), 5.76);
+    EXPECT_DOUBLE_EQ(ctour::nth(2.0, ctour::Exponent{3}), 8.0);
 }
 
 // Test using fixture

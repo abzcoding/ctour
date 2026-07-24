@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.25)
+cmake_minimum_required(VERSION 3.28)
 
 project(ctour
     VERSION 0.1.0
@@ -21,9 +21,11 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
         "Debug" "Release" "MinSizeRel" "RelWithDebInfo")
 endif()
 
-# Compiler-specific options
+# Compiler-specific options for ctour targets
+add_library(ctour_options INTERFACE)
+
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
-    add_compile_options(
+    target_compile_options(ctour_options INTERFACE
         -Wall
         -Wextra
         -Wpedantic
@@ -44,34 +46,41 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
 
     # Debug-specific options
     if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-        add_compile_options(-g3 -O0 -fno-omit-frame-pointer)
+        target_compile_options(ctour_options INTERFACE -g3 -O0 -fno-omit-frame-pointer)
         # Enable sanitizers in debug mode
         option(ENABLE_SANITIZERS "Enable Address and UB sanitizers" OFF)
         if(ENABLE_SANITIZERS)
-            add_compile_options(-fsanitize=address,undefined)
-            add_link_options(-fsanitize=address,undefined)
+            target_compile_options(ctour_options INTERFACE -fsanitize=address,undefined)
+            target_link_options(ctour_options INTERFACE -fsanitize=address,undefined)
         endif()
     endif()
 
     # Release-specific options
     if(CMAKE_BUILD_TYPE STREQUAL "Release")
-        add_compile_options(-O3 -DNDEBUG)
+        target_compile_options(ctour_options INTERFACE -O3 -DNDEBUG)
     endif()
 endif()
 
-# Include directories
-include_directories(${PROJECT_SOURCE_DIR}/include)
-
-# Source files
-file(GLOB_RECURSE SOURCES
-    ${PROJECT_SOURCE_DIR}/src/*.cpp
+# Named module library
+add_library(ctour)
+target_sources(ctour
+    PUBLIC
+        FILE_SET CXX_MODULES
+        TYPE CXX_MODULES
+        FILES ${PROJECT_SOURCE_DIR}/src/ctour.cppm
+    PRIVATE
+        ${PROJECT_SOURCE_DIR}/src/ctour.cpp
 )
+target_compile_features(ctour PUBLIC cxx_std_23)
+target_link_libraries(ctour PRIVATE ctour_options)
 
 # Main executable
-add_executable(${PROJECT_NAME} ${SOURCES})
+add_executable(${PROJECT_NAME}_app ${PROJECT_SOURCE_DIR}/src/main.cpp)
+target_link_libraries(${PROJECT_NAME}_app PRIVATE ctour ctour_options)
 
 # Set output directories
-set_target_properties(${PROJECT_NAME} PROPERTIES
+set_target_properties(${PROJECT_NAME}_app PROPERTIES
+    OUTPUT_NAME ${PROJECT_NAME}
     RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin
     ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib
     LIBRARY_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/lib
@@ -85,13 +94,8 @@ if(BUILD_TESTS)
 endif()
 
 # Installation rules
-install(TARGETS ${PROJECT_NAME}
+install(TARGETS ${PROJECT_NAME}_app
     RUNTIME DESTINATION bin
-)
-
-install(DIRECTORY include/
-    DESTINATION include
-    FILES_MATCHING PATTERN "*.hpp" PATTERN "*.h"
 )
 
 # Print configuration summary

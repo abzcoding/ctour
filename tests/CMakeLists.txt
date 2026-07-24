@@ -17,6 +17,10 @@ set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(googletest)
 
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    target_compile_options(gtest PRIVATE -Wno-character-conversion)
+endif()
+
 # Enable testing
 include(GoogleTest)
 
@@ -28,15 +32,10 @@ file(GLOB TEST_SOURCES
 # Create test executable
 add_executable(${PROJECT_NAME}_tests ${TEST_SOURCES})
 
-target_include_directories(${PROJECT_NAME}_tests PRIVATE
-    ${PROJECT_SOURCE_DIR}/include
-    ${PROJECT_SOURCE_DIR}/src
-)
-
 target_link_libraries(${PROJECT_NAME}_tests PRIVATE
-    GTest::gtest
+    ctour
+    ctour_options
     GTest::gtest_main
-    GTest::gmock
 )
 
 set_target_properties(${PROJECT_NAME}_tests PROPERTIES
