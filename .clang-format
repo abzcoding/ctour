@@ -1,5 +1,4 @@
 # .clang-format configuration
-# Based on LLVM style with modifications for modern C++
 
 Language: Cpp
 BasedOnStyle: LLVM
@@ -61,7 +60,7 @@ AlwaysBreakAfterReturnType: None
 AlwaysBreakBeforeMultilineStrings: false
 AlwaysBreakTemplateDeclarations: Yes
 BinPackArguments: true
-BinPackParameters: true
+BinPackParameters: BinPack
 BreakBeforeBinaryOperators: None
 BreakBeforeConceptDeclarations: Always
 BreakBeforeTernaryOperators: true
@@ -121,12 +120,14 @@ PackConstructorInitializers: BinPack
 PointerAlignment: Left
 QualifierAlignment: Left
 ReferenceAlignment: Pointer
-ReflowComments: true
+ReflowComments: IndentOnly
 RemoveBracesLLVM: false
 RequiresClausePosition: OwnLine
 RequiresExpressionIndentation: OuterScope
 SeparateDefinitionBlocks: Leave
 ShortNamespaceLines: 0
-SortIncludes: CaseSensitive
+SortIncludes:
+  Enabled: true
+  IgnoreCase: false
 SortUsingDeclarations: LexicographicNumeric
 
