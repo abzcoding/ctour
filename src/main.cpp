@@ -1,4 +1,6 @@
 #include <cstddef>
+#include <cstdint>
+#include <ctour/ctour.hpp>
 #include <format>
 #include <iostream>
 #include <string_view>
@@ -6,30 +8,13 @@
 #include <vector>
 
 namespace ctour {
-namespace {
-
-constexpr std::string_view VERSION = "0.1.0";
 
 [[nodiscard]] auto greet(std::string_view name) -> std::string {
   return std::format("Hello, {}!", name);
 }
 
 auto square(double x) -> double { return x * x; }
-struct Exponent {
-  int value;
-};
 
-constexpr double nth(double x, Exponent exponent) {
-  double result = 1;
-
-  for (int i = 0; i < exponent.value; ++i) {
-    result *= x;
-  }
-
-  return result;
-}
-
-} // namespace
 } // namespace ctour
 
 namespace {
