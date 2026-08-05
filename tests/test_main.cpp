@@ -1,11 +1,7 @@
-// CTour Test Suite using Google Test
-// Compatible with neotest-gtest for Neovim integration
+#include <gtest/gtest.h>
+#include <string>
 
 import ctour;
-
-#include <gtest/gtest.h>
-
-#include <string>
 
 // Test fixture for CTour tests (optional, for shared setup/teardown)
 class CTourTest : public ::testing::Test {
